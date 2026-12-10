@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internal IT Helpdesk Mini Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">IT Support Demo</p>
+        <h1>Internal IT Helpdesk Mini Portal</h1>
+        <p class="lede">Submit hardware, OS, network, or software issues with category and priority. Track status updates like a mini service desk.</p>
+      </div>
+    </header>
+
+    <section class="layout">
+      <form class="panel" id="ticket-form">
+        <h2>Submit a ticket</h2>
+        <label>Your name<input id="requester" required placeholder="Rahul Nair" /></label>
+        <label>Work email<input id="email" type="email" required placeholder="rahul@company.com" /></label>
+        <div class="row">
+          <label>Category
+            <select id="category">
+              <option>Hardware</option>
+              <option>OS</option>
+              <option>Network</option>
+              <option>Software</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+          </label>
+        </div>
+        <label>Subject<input id="subject" required placeholder="Laptop not connecting to office Wi‑Fi" /></label>
+        <label>Description<textarea id="description" rows="4" required placeholder="What happened, when, and any error messages…"></textarea></label>
+        <button type="submit">Create ticket</button>
+      </form>
+
+      <section class="panel">
+        <div class="toolbar">
+          <input id="search" placeholder="Search tickets…" />
+          <select id="statusFilter">
+            <option value="All">All statuses</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Waiting on User</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div id="tickets" class="tickets"></div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
